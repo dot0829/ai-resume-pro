@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="AI Resume Pro：履歷健檢、AI 撰寫、職缺匹配、經歷轉譯與面試教練。">
+  <title>AI Resume Pro｜智慧履歷競爭力平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs" type="module"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="AI Resume Pro 首頁">
+        <span class="brand-mark">R</span><span>AI Resume <b>Pro</b></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="主要功能">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span>總覽</button>
+        <button class="nav-item" data-view="check"><span class="nav-icon">▤</span>履歷健檢</button>
+        <button class="nav-item" data-view="writer"><span class="nav-icon">✦</span>AI 履歷撰寫</button>
+        <button class="nav-item" data-view="match"><span class="nav-icon">◎</span>職缺匹配</button>
+        <button class="nav-item" data-view="translate"><span class="nav-icon">⇄</span>經歷轉譯</button>
+        <button class="nav-item" data-view="builder"><span class="nav-icon">▧</span>履歷產生器</button>
+        <button class="nav-item" data-view="interview"><span class="nav-icon">◌</span>AI 面試教練</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span class="privacy-dot"></span><div><b>資料由你掌控</b><small>履歷暫存於此瀏覽器</small></div></div>
+        <button class="nav-item" id="clearData"><span class="nav-icon">⌫</span>清除本機資料</button>
+        <div class="sidebar-foot">AI RESUME PRO <span>v1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="開啟選單">☰</button>
+        <div class="breadcrumb">工作空間 <span>/</span> <b id="pageCrumb">總覽</b></div>
+        <div class="top-actions"><span class="status-pill"><i></i> 本機資料暫存</span><button class="avatar" title="使用者">U</button></div>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="view-overview">
+          <div class="hero">
+            <div class="hero-copy"><div class="eyebrow">YOUR CAREER, REIMAGINED</div><h1>讓每一段經歷，<br><em>成為你的競爭優勢。</em></h1><p>從履歷健檢、職缺匹配到面試準備，運用 AI 把你的真實能力說得更清楚、更有說服力。</p><button class="btn btn-light" data-go="check">開始履歷健檢 <span>→</span></button></div>
+            <div class="hero-art"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="hero-card"><div class="mini-top"><span>CAREER PROFILE</span><span class="mini-live">● LIVE</span></div><div class="mini-avatar">✦</div><div class="mini-line long"></div><div class="mini-line mid"></div><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="mini-score"><b>+</b><span>能力持續升級</span></div></div></div>
+          </div>
+          <div class="section-heading"><div><div class="eyebrow">YOUR TOOLKIT</div><h2>六大求職加速工具</h2><p>依照求職階段，選擇最適合你的 AI 助手。</p></div></div>
+          <div class="module-grid">
+            <button class="module-card" data-go="check"><span class="module-icon blue">▤</span><span class="module-num">01 / REVIEW</span><b>履歷健檢</b><small>找出履歷亮點、缺漏與可讀性問題。</small><span class="module-arrow">↗</span></button>
+            <button class="module-card" data-go="writer"><span class="module-icon purple">✦</span><span class="module-num">02 / WRITING</span><b>AI 履歷撰寫</b><small>以 STAR 架構呈現工作成果與專業價值。</small><span class="module-arrow">↗</span></button>
+            <button class="module-card" data-go="match"><span class="module-icon green">◎</span><span class="module-num">03 / MATCH</span><b>職缺匹配</b><small>比對職缺需求、關鍵字與技能差距。</small><span class="module-arrow">↗</span></button>
+            <button class="module-card" data-go="translate"><span class="module-icon orange">⇄</span><span class="module-num">04 / TRANSFER</span><b>經歷轉譯</b><small>將日常工作轉換成可辨識的職能描述。</small><span class="module-arrow">↗</span></button>
+            <button class="module-card" data-go="builder"><span class="module-icon cyan">▧</span><span class="module-num">05 / BUILDER</span><b>履歷產生器</b><small>整理內容、即時預覽並列印成 PDF。</small><span class="module-arrow">↗</span></button>
+            <button class="module-card" data-go="interview"><span class="module-icon pink">◌</span><span class="module-num">06 / INTERVIEW</span><b>AI 面試教練</b><small>依照目標職缺練習回答並獲得回饋。</small><span class="module-arrow">↗</span></button>
+          </div>
+          <div class="bottom-grid">
+            <div class="panel"><div class="panel-title"><div><span class="eyebrow">QUICK START</span><h3>建立你的求職資料</h3></div><span class="soft-tag">建議先完成</span></div><p class="muted">先貼上履歷文字或匯入檔案，再加入目標職缺，就能開始進行個人化分析。</p><div class="progress-row"><div class="progress-track"><i id="profileProgress"></i></div><b id="profileProgressText">0%</b></div><button class="btn btn-primary" data-go="check">新增履歷資料</button></div>
+            <div class="panel tip-panel"><span class="tip-symbol">✧</span><span class="eyebrow">A BETTER RESUME TIP</span><h3>寫出成果，而不只是職責</h3><p>「負責報表製作」描述的是任務；「整合每週營運資料，讓主管更快掌握異常趨勢」則能呈現工作價值。若有可靠數據，記得補上。</p></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-check">
+          <div class="page-intro"><div class="eyebrow">01 / RESUME REVIEW</div><h1>履歷健檢</h1><p>匯入履歷或貼上內容，讓 AI 檢視完整度、表達方式與可改善之處。</p></div>
+          <div class="two-col">
+            <div class="panel form-panel">
+              <div class="panel-title"><h3>你的履歷內容</h3><span class="soft-tag">支援 PDF / DOCX / TXT</span></div>
+              <label class="upload-zone" for="resumeFile"><span class="upload-icon">↑</span><b>點擊選擇履歷檔案</b><small>或直接將檔案拖曳至此（PDF、DOCX、TXT）</small><input type="file" id="resumeFile" accept=".pdf,.docx,.txt"></label>
+              <div class="file-status" id="fileStatus">尚未選擇檔案</div>
+              <label class="field-label" for="resumeText">履歷文字</label><textarea id="resumeText" class="large-textarea" placeholder="請貼上你的履歷內容，建議包含個人摘要、工作經歷、專案成果、技能與學歷。"></textarea>
+              <button class="btn btn-primary full" data-action="review">✦ AI 分析履歷</button>
+            </div>
+            <div class="panel result-panel"><div class="panel-title"><h3>健檢分析結果</h3><span class="ai-label">✦ AI INSIGHT</span></div><div class="empty-state" id="reviewResult"><div class="empty-icon">▤</div><b>等待你的履歷</b><p>完成左側資料輸入後，點擊「AI 分析履歷」，這裡會顯示具體建議。</p></div></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-writer">
+          <div class="page-intro"><div class="eyebrow">02 / AI WRITING STUDIO</div><h1>AI 履歷撰寫</h1><p>把工作任務轉換成更有說服力的履歷敘述，保留真實經歷，不誇大、不捏造。</p></div>
+          <div class="two-col">
+            <div class="panel form-panel"><h3>描述你的工作經驗</h3><label class="field-label">工作職稱／角色</label><input id="writerRole" class="field" placeholder="例如：營運管理專員、資料分析師"><label class="field-label">原始工作內容</label><textarea id="writerInput" class="large-textarea" placeholder="例如：每週整理 Excel 資料、製作 Power BI 報表、協助建立部門 SOP……"></textarea><label class="field-label">想強調的方向</label><select id="writerFocus" class="field"><option>專業能力與工具</option><option>工作成果與量化效益</option><option>專案管理與跨部門協作</option><option>問題分析與流程改善</option><option>跨領域轉職能力</option></select><button class="btn btn-primary full" data-action="write">✦ 產生優化版本</button></div>
+            <div class="panel result-panel"><div class="panel-title"><h3>優化後的履歷描述</h3><button class="btn btn-ghost btn-small" data-copy="writerResult">複製內容</button></div><div class="empty-state" id="writerResult"><div class="empty-icon">✦</div><b>讓 AI 幫你整理亮點</b><p>提供職稱與工作內容，即可產生專業履歷描述、STAR 架構與待補充資訊。</p></div></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-match">
+          <div class="page-intro"><div class="eyebrow">03 / JOB MATCH</div><h1>職缺匹配分析</h1><p>將履歷與目標職缺放在一起比較，找出優勢、落差與可以補強的關鍵字。</p></div>
+          <div class="two-col">
+            <div class="panel form-panel"><h3>設定目標職缺</h3><label class="field-label">應徵職稱</label><input id="jobTitle" class="field" placeholder="例如：數據分析專員"><label class="field-label">職缺描述（JD）</label><textarea id="jobDescription" class="large-textarea" placeholder="貼上工作內容、必要條件、加分條件與技能需求……"></textarea><div class="field-hint">分析會依照你提供的履歷與職缺文字進行，不代表企業實際 ATS 評分。</div><button class="btn btn-primary full" data-action="match">✦ 分析職缺匹配度</button></div>
+            <div class="panel result-panel"><div class="panel-title"><h3>匹配分析</h3><span class="ai-label">MATCH REPORT</span></div><div class="empty-state" id="matchResult"><div class="empty-icon">◎</div><b>等待職缺資料</b><p>請先在履歷健檢頁面加入履歷，再貼上目標職缺。</p></div></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-translate">
+          <div class="page-intro"><div class="eyebrow">04 / EXPERIENCE TRANSLATOR</div><h1>經歷轉譯器</h1><p>不同行業使用不同語言。把你做過的事，轉換成目標職位看得懂的能力證據。</p></div>
+          <div class="two-col">
+            <div class="panel form-panel"><h3>轉換你的經歷</h3><label class="field-label">原本的工作內容</label><textarea id="translateInput" class="large-textarea" placeholder="例如：負責客戶資料輸入、每月整理異常清單、追蹤各單位回覆……"></textarea><label class="field-label">想應徵的職位</label><input id="translateTarget" class="field" placeholder="例如：專案管理師／資料分析師／行政管理師"><label class="field-label">補充背景（選填）</label><input id="translateContext" class="field" placeholder="例如：使用 Excel、Power BI；每月約處理 300 筆資料"><button class="btn btn-primary full" data-action="translate">✦ 轉換成職能語言</button></div>
+            <div class="panel result-panel"><div class="panel-title"><h3>可轉移能力與履歷寫法</h3><button class="btn btn-ghost btn-small" data-copy="translateResult">複製內容</button></div><div class="empty-state" id="translateResult"><div class="empty-icon">⇄</div><b>發掘經驗中的隱藏價值</b><p>AI 將辨識可轉移技能、提供履歷句型，並指出需要補充的事實。</p></div></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-builder">
+          <div class="page-intro"><div class="eyebrow">05 / RESUME BUILDER</div><h1>履歷產生器</h1><p>整理個人資訊與經歷，產生清楚易讀的履歷版面。完成後可使用瀏覽器列印另存為 PDF。</p></div>
+          <div class="builder-layout">
+            <div class="panel form-panel"><h3>履歷基本資料</h3><label class="field-label">姓名</label><input id="cvName" class="field" placeholder="你的姓名"><label class="field-label">應徵職稱</label><input id="cvTitle" class="field" placeholder="目標職稱"><label class="field-label">聯絡方式</label><input id="cvContact" class="field" placeholder="Email／電話／作品集網址"><label class="field-label">專業摘要</label><textarea id="cvSummary" class="field textarea-medium" placeholder="用 2–4 句話摘要你的專業定位、核心技能與代表成果。"></textarea><label class="field-label">工作經歷</label><textarea id="cvExperience" class="field textarea-medium" placeholder="公司｜職稱｜任職期間&#10;工作內容與具體成果……"></textarea><label class="field-label">技能</label><textarea id="cvSkills" class="field" placeholder="Excel、Power BI、資料分析、專案管理……"></textarea><label class="field-label">學歷／證照（選填）</label><textarea id="cvEducation" class="field textarea-medium" placeholder="學校、科系、學位、證照……"></textarea><button class="btn btn-primary full" id="updatePreview">更新履歷預覽</button><button class="btn btn-outline full" id="printResume">列印／另存 PDF</button></div>
+            <div class="resume-preview-wrap"><div class="preview-toolbar"><span>LIVE PREVIEW</span><span class="soft-tag">A4 履歷預覽</span></div><article class="resume-paper" id="resumePaper"><div class="resume-placeholder"><b>你的履歷預覽</b><p>填寫左側欄位後，點擊「更新履歷預覽」。</p></div></article></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-interview">
+          <div class="page-intro"><div class="eyebrow">06 / INTERVIEW COACH</div><h1>AI 面試教練</h1><p>根據你的經歷與目標職缺，練習更具體、有邏輯且能展現個人價值的回答。</p></div>
+          <div class="two-col">
+            <div class="panel form-panel"><h3>準備你的面試</h3><label class="field-label">目標職稱</label><input id="interviewRole" class="field" placeholder="例如：專案管理師"><label class="field-label">面試題目（可自行輸入）</label><textarea id="interviewQuestion" class="field textarea-medium" placeholder="例如：請分享一次你解決工作問題的經驗。"></textarea><label class="field-label">你的回答草稿</label><textarea id="interviewAnswer" class="large-textarea" placeholder="寫下你目前會如何回答，或先留白請 AI 提供回答方向。"></textarea><button class="btn btn-primary full" data-action="interview">✦ 取得面試教練回饋</button></div>
+            <div class="panel result-panel"><div class="panel-title"><h3>教練回饋</h3><span class="ai-label">COACHING</span></div><div class="empty-state" id="interviewResult"><div class="empty-icon">◌</div><b>準備好練習了嗎？</b><p>AI 將提供回答架構、優點、可改善處與追問題目。</p></div></div>
+          </div>
+        </section>
+
+        <footer class="footer"><span>© 2026 AI Resume Pro</span><span>你的經歷值得被好好呈現。<b>✦</b></span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="loading-overlay" id="loadingOverlay"><div class="loader-card"><div class="spinner"></div><b>AI 正在整理你的資料</b><p>正在分析內容並產生建議，請稍候…</p></div></div>
+  <script src="app.js"></script>
+</body>
+</html>

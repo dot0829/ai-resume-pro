@@ -1,0 +1,8 @@
+name = "ai-resume-pro-api"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+OPENAI_MODEL = "gpt-4.1-mini"
+# 部署後請改成你的 GitHub Pages 網址，例如 https://你的帳號.github.io
+ALLOWED_ORIGIN = "https://YOUR-USERNAME.github.io"
